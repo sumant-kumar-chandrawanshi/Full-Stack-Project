@@ -1,0 +1,105 @@
+
+/* Layout wrapper */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Body layout: sidebar + main */
+.body-container {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: #0f172a;
+  padding: 1rem;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+  padding: 0.7rem 1rem;
+  color: white;
+  
+}
+
+/* Footer */
+.footer {
+  background-color: #020617;
+  text-align: center;
+  padding: 0.7rem;
+  color: #9ca3af;
+}
+
+/* Course grid */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* Course card */
+.course-card {
+  background-color: #0b1120;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(15, 23, 42, 0.8);
+}
+
+/* ✅ RESPONSIVE BREAKPOINTS */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .body-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    order: 2;
+  }
+
+  .main-content {
+    order: 1;
+  }
+
+  .navbar {
+    flex-direction: row;
+    gap: 0.6 rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .navbar {
+    font-size: 0.9rem;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+}
